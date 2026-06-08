@@ -1,0 +1,15 @@
+project_name: House Price Prediction System
+
+model:
+  version: v1
+  file: models/model_v1.pkl
+
+preprocessor:
+  file: models/preprocessor_v1.pkl
+
+data:
+  raw_data: data/raw/house_prices.csv
+
+training:
+  test_size: 0.2
+  random_state: 42

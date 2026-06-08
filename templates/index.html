@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<div class="container">
+
+    <h1>House Price Prediction System</h1>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-group">
+            <label>Area</label>
+            <input type="number" name="area" required>
+        </div>
+
+        <div class="form-group">
+            <label>Bedrooms</label>
+            <input type="number" name="bedrooms" required>
+        </div>
+
+        <div class="form-group">
+            <label>Bathrooms</label>
+            <input type="number" name="bathrooms" required>
+        </div>
+
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="age" required>
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <select name="location">
+                <option>City Center</option>
+                <option>Suburb</option>
+                <option>Rural</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Property Type</label>
+            <select name="property_type">
+                <option>House</option>
+                <option>Apartment</option>
+                <option>Villa</option>
+            </select>
+        </div>
+
+        <button type="submit">
+            Predict Price
+        </button>
+
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            Predicted Price: {{ prediction }}
+        </div>
+    {% endif %}
+
+</div>
